@@ -18,30 +18,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            LDSM403_RecetarioTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+    LDSM403_RecetarioTheme{
+        Scaffold(
+            modifier = Modifier.fillMaxSize()
+        ) {innerPadding ->
+            Text(
+                text = "App de música gratis 🥵",
+                modifier = Modifier.padding(innerPadding)
+            )
+             }
+           }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    LDSM403_RecetarioTheme {
-        Greeting("Android")
-    }
-}
