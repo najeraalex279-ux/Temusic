@@ -35,6 +35,7 @@ fun HomeScreen(
     var busqueda by remember {
         mutableStateOf("")
     }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -64,6 +65,7 @@ fun HomeScreen(
             },
             singleLine = true
         )
+
         Button(
             onClick = {
                 onSearch(busqueda)
@@ -84,16 +86,16 @@ fun HomeScreen(
 
         when (state) {
             is UiState.Loading -> {
-
                 CircularProgressIndicator()
             }
-            is UiState.Error -> {
 
+            is UiState.Error -> {
                 Text(
                     text = "Error: ${state.message}",
                     color = Color.White
                 )
             }
+
             is UiState.Success -> {
                 if (state.data.isEmpty()) {
                     Text(
@@ -106,7 +108,7 @@ fun HomeScreen(
                             SongCard(
                                 song = song,
                                 onFavoriteClick = {
-
+                                    // Aqui conectaremos los favoritos
                                 }
                             )
                         }
