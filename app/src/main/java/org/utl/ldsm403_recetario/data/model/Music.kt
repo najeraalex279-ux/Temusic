@@ -2,9 +2,10 @@ package org.utl.ldsm403_recetario.data.model
 import com.google.gson.annotations.SerializedName
 
 data class Character(
-    val id: String? = null,
-    val name: String? = null,
-    val generos: String? =null,
-    @SerializedName("image")
-    val image: String? = null
+    val trackId: Long,
+    val trackName: String?,
+    val artistName: String?,
+    val artworkUrl100: String?,
+    val previewUrl: String?,
+    val collectionName: String?
 )
