@@ -6,7 +6,9 @@ plugins {
 android {
     namespace = "org.utl.ldsm403_recetario"
     compileSdk {
-        version = release(37)
+        version = release(37){
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
