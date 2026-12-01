@@ -1,3 +1,4 @@
+
 package org.utl.ldsm403_recetario.navigation
 
 import androidx.compose.foundation.layout.Box
@@ -17,20 +18,30 @@ import org.utl.ldsm403_recetario.screens.FavoritesScreen
 import org.utl.ldsm403_recetario.screens.SongsScreen
 
 @Composable
-fun HomeView(){
-    var selectedItem by remember { mutableStateOf(0) }
+fun HomeView() {
+
+    var selectedItem by remember {
+        mutableStateOf(0)
+    }
 
     Scaffold(
         bottomBar = {
-            BottomBar(selectedItem = selectedItem,
-                onItemSelected = {selectedItem = it}
+            BottomBar(
+                selectedItem = selectedItem,
+                onItemSelected = {
+                    selectedItem = it
+                }
             )
         }
-    ){paddingValues ->
-        Box(modifier = Modifier
-            .fillMaxSize()
-            .padding(paddingValues)){
-            when(selectedItem){
+    ) { paddingValues ->
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+        ) {
+
+            when (selectedItem) {
                 0 -> SongsScreen()
                 1 -> ArtistsScreen()
                 2 -> FavoritesScreen()
@@ -38,6 +49,7 @@ fun HomeView(){
         }
     }
 }
+
 
 @Preview
 @Composable
