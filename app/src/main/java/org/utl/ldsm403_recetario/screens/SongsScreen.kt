@@ -1,15 +1,21 @@
 package org.utl.ldsm403_recetario.screens
 
 import androidx.compose.runtime.Composable
-import org.utl.ldsm403_recetario.data.model.Song
-import org.utl.ldsm403_recetario.data.repository.UiState
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.utl.ldsm403_recetario.viewmodel.MusicViewModel
 
 @Composable
-fun SongsScreen() {
+fun SongsScreen(
+    musicViewModel: MusicViewModel = viewModel()
+) {
+    val state by musicViewModel.uiState.collectAsState()
+
     HomeScreen(
-        state = UiState.Success(emptyList<Song>()),
+        state = state,
         onSearch = { termino ->
-            // Aqui conectaremos la busqueda con la API
+            musicViewModel.buscarCanciones(termino)
         }
     )
 }
