@@ -7,5 +7,5 @@ import retrofit2.http.GET
 interface AppleApi {
 
     @GET("search")
-    suspend fun buscar(): ApiResponse
+    suspend fun getbuscar(): ApiResponse<List<AppleApi>>
 }
