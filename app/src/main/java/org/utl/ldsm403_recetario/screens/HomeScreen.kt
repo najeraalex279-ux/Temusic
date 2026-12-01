@@ -90,7 +90,7 @@ fun HomeScreen(
             is UiState.Error -> {
 
                 Text(
-                    text = "Error al cargar canciones",
+                    text = "Error: ${state.message}",
                     color = Color.White
                 )
             }

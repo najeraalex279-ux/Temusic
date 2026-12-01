@@ -16,7 +16,7 @@ class MusicRepository {
             UiState.Success(respuesta.results)
 
         } catch (e: Exception) {
-
+            e.printStackTrace()
             UiState.Error(
                 e.message ?: "Error al obtener canciones"
             )
