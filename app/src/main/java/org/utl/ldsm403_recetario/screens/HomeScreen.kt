@@ -119,7 +119,6 @@ fun HomeScreen(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun HomeScreenPreview() {
-
     HomeScreen(
         state = UiState.Success(emptyList<Song>()),
         onSearch = {}

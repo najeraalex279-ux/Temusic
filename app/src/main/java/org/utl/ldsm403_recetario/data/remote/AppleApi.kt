@@ -5,7 +5,6 @@ import org.utl.ldsm403_recetario.data.model.ApiResponse
 import retrofit2.http.GET
 
 interface AppleApi {
-
     @GET("search")
     suspend fun getbuscar(): ApiResponse<List<AppleApi>>
 }

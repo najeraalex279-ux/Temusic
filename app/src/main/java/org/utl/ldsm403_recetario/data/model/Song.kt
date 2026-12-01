@@ -1,5 +1,4 @@
 package org.utl.ldsm403_recetario.data.model
-
 data class Song(
     val trackId: Long,
     val trackName: String?,
