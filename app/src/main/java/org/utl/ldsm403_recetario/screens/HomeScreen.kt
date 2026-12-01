@@ -91,7 +91,7 @@ fun HomeScreen(
 
             is UiState.Error -> {
                 Text(
-                    text = state.message,
+                    text = "Error: ${state.message}",
                     color = Color.White
                 )
             }
