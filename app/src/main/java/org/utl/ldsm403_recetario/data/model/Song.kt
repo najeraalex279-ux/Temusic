@@ -6,4 +6,5 @@ data class Song(
     val artworkUrl100: String?,
     val previewUrl: String?,
     val collectionName: String?
+
 )

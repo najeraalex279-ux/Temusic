@@ -22,6 +22,7 @@ fun SongCard(
     song: Song,
     onFavoriteClick: () -> Unit
 ) {
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
