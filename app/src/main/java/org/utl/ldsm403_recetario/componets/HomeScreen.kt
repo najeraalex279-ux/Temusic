@@ -48,16 +48,10 @@ fun HomeScreen(
             .padding(16.dp)
     ) {
         Text(
-            text = "NOVA MUSIC",
+            text = "MUSIC",
             color = colorResource(id = R.color.Azul_Turquesa),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
-        )
-
-        Text(
-            text = "Descubre nueva música",
-            color = colorResource(id = R.color.Texto),
-            fontSize = 20.sp
         )
 
         Spacer(modifier = Modifier.height(15.dp))
@@ -69,7 +63,7 @@ fun HomeScreen(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
-                Text("Buscar canciones o artistas")
+                Text("Buscar canciones o artista")
             },
             singleLine = true
         )
@@ -89,7 +83,7 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = "Explorar música",
+            text = "Explorar",
             color = colorResource(id = R.color.Texto),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
