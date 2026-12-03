@@ -15,6 +15,7 @@ fun SongsScreen(
     musicViewModel: MusicViewModel = viewModel()
 ) {
     val state by musicViewModel.uiState.collectAsState()
+    val favoritos by musicViewModel.favoritos.collectAsState()
     var selectedSong by remember { mutableStateOf<Song?>(null) }
 
     if (selectedSong != null) {
@@ -30,6 +31,10 @@ fun SongsScreen(
             },
             onSongClick = { song ->
                 selectedSong = song
+            },
+            favoritos = favoritos.map { it.trackId }.toSet(),
+            onFavoriteClick = { song ->
+                musicViewModel.alternarFavorito(song)
             }
         )
     }

@@ -35,7 +35,9 @@ import org.utl.ldsm403_recetario.data.repository.UiState
 fun HomeScreen(
     state: UiState<List<Song>>,
     onSearch: (String) -> Unit,
-    onSongClick: (Song) -> Unit
+    onSongClick: (Song) -> Unit,
+    favoritos: Set<Long>,
+    onFavoriteClick: (Song) -> Unit
 ) {
     var busqueda by remember {
         mutableStateOf("")
@@ -117,8 +119,10 @@ fun HomeScreen(
                         items(state.data) { song ->
                             SongCard(
                                 song = song,
+                                isFavorite = favoritos.contains(song.trackId),
                                 onSongClick = { onSongClick(song) },
                                 onFavoriteClick = {
+                                    onFavoriteClick(song)
                                 }
                             )
                         }
@@ -135,6 +139,8 @@ fun HomeScreenPreview() {
     HomeScreen(
         state = UiState.Success(emptyList<Song>()),
         onSearch = {},
-        onSongClick = {}
+        onSongClick = {},
+        favoritos = emptySet(),
+        onFavoriteClick = {}
     )
 }
