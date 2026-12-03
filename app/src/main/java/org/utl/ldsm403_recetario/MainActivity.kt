@@ -4,8 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import org.utl.ldsm403_recetario.data.repository.UiState
-import org.utl.ldsm403_recetario.screens.HomeScreen
+import org.utl.ldsm403_recetario.navigation.HomeView
 import org.utl.ldsm403_recetario.ui.theme.LDSM403_RecetarioTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,17 +12,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-    LDSM403_RecetarioTheme{
-        HomeScreen(
-            state = UiState.Loading,
-            onSearch = {
-
+            LDSM403_RecetarioTheme {
+                HomeView()
             }
-        )
-
-             }
-           }
         }
     }
-
-
+}
