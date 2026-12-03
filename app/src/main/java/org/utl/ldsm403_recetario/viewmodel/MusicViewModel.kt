@@ -29,6 +29,10 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
 
     val uiState: StateFlow<UiState<List<Song>>> = _uiState
 
+    init {
+        buscarCanciones("rock")
+    }
+
     // Lista de favoritos observada desde Room
     val favoritos = favoriteDao.obtenerFavoritos().stateIn(
         viewModelScope,

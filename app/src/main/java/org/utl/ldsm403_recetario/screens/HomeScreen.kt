@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -20,9 +21,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.colorResource
+import org.utl.ldsm403_recetario.R
 import org.utl.ldsm403_recetario.components.SongCard
 import org.utl.ldsm403_recetario.data.model.Song
 import org.utl.ldsm403_recetario.data.repository.UiState
@@ -39,18 +43,14 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0D1526))
+            .background(colorResource(id = R.color.Fondo_P))
             .padding(16.dp)
     ) {
         Text(
-            text = "NOVA MUSIC",
+            text= "MUSICA",
             color = Color(0xFF06C8E8),
-            fontSize = 24.sp
-        )
-        Text(
-            text = "Descubre nueva música",
-            color = Color.White,
-            fontSize = 20.sp
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(15.dp))
 
@@ -61,7 +61,7 @@ fun HomeScreen(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
-                Text("Buscar canciones o artistas")
+                Text("Buscar canciones o artista")
             },
             singleLine = true
         )
@@ -70,15 +70,24 @@ fun HomeScreen(
             onClick = {
                 onSearch(busqueda)
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                containerColor = colorResource(id = R.color.Botones)
+            )
         ) {
-            Text("Buscar")
+            Text(
+                text = "Buscar",
+                color = Color.Black,
+                fontWeight = FontWeight.Bold
+            )
         }
 
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = "Explorar música",
+            text = "Explorar",
+            fontWeight = FontWeight.SemiBold,
             color = Color.White,
             fontSize = 18.sp
         )
@@ -100,7 +109,7 @@ fun HomeScreen(
                 if (state.data.isEmpty()) {
                     Text(
                         text = "No se encontraron canciones",
-                        color = Color.White
+                        color = Color.DarkGray
                     )
                 } else {
                     LazyColumn {
