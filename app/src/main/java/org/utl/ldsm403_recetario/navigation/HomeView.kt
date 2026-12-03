@@ -1,4 +1,3 @@
-
 package org.utl.ldsm403_recetario.navigation
 
 import androidx.compose.foundation.layout.Box

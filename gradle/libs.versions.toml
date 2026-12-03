@@ -44,4 +44,3 @@ androidx-compose-remote-creation-compose = { group = "androidx.compose.remote", 
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-

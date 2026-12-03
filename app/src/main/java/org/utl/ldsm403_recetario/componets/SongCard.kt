@@ -20,6 +20,7 @@ import org.utl.ldsm403_recetario.data.model.Song
 @Composable
 fun SongCard(
     song: Song,
+    isFavorite: Boolean = false,
     onFavoriteClick: () -> Unit
 ) {
 
@@ -37,6 +38,7 @@ fun SongCard(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+
             Box(
                 modifier = Modifier
                     .size(55.dp)
@@ -55,7 +57,6 @@ fun SongCard(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            // Informacion de la cancion
             Column(
                 modifier = Modifier.weight(1f)
             ) {
@@ -73,8 +74,9 @@ fun SongCard(
                     fontSize = 12.sp
                 )
             }
+
             Text(
-                text = "♡",
+                text = if (isFavorite) "♥" else "♡",
                 color = Color(0xFF06C8E8),
                 fontSize = 25.sp,
                 modifier = Modifier.clickable {
