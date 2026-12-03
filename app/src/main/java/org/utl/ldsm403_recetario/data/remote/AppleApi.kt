@@ -6,12 +6,12 @@ import retrofit2.http.GET
 
 interface AppleApi {
     @GET("search")
-    suspend fun getbuscar(): ApiResponse<List<AppleApi>>
+    suspend fun getbuscar(): ApiResponse
 
     @GET("Favorite")
-    suspend fun getfavoritos(): ApiResponse<List<AppleApi>>
+    suspend fun getfavoritos(): ApiResponse
 
     @GET("Music")
-    suspend fun getmusica(): ApiResponse<List<AppleApi>>
+    suspend fun getmusica(): ApiResponse
 
 }
