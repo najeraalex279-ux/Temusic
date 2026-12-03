@@ -34,7 +34,8 @@ import org.utl.ldsm403_recetario.data.repository.UiState
 @Composable
 fun HomeScreen(
     state: UiState<List<Song>>,
-    onSearch: (String) -> Unit
+    onSearch: (String) -> Unit,
+    onSongClick: (Song) -> Unit
 ) {
     var busqueda by remember {
         mutableStateOf("")
@@ -116,6 +117,7 @@ fun HomeScreen(
                         items(state.data) { song ->
                             SongCard(
                                 song = song,
+                                onSongClick = { onSongClick(song) },
                                 onFavoriteClick = {
                                 }
                             )
@@ -132,6 +134,7 @@ fun HomeScreen(
 fun HomeScreenPreview() {
     HomeScreen(
         state = UiState.Success(emptyList<Song>()),
-        onSearch = {}
+        onSearch = {},
+        onSongClick = {}
     )
 }
