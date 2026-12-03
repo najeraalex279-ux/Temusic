@@ -22,7 +22,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -45,19 +44,19 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF00589C))
+            .background(colorResource(id = R.color.Fondo_P))
             .padding(16.dp)
     ) {
         Text(
             text = "NOVA MUSIC",
-            color = Color(0xFF06C8E8),
+            color = colorResource(id = R.color.Azul_Turquesa),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
 
         Text(
             text = "Descubre nueva música",
-            color = Color.White,
+            color = colorResource(id = R.color.Texto),
             fontSize = 20.sp
         )
 
@@ -81,7 +80,7 @@ fun HomeScreen(
             },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
-                containerColor = colorResource(id = R.color.Explorar)
+                containerColor = colorResource(id = R.color.Botones)
             )
         ) {
             Text("Buscar")
@@ -91,7 +90,7 @@ fun HomeScreen(
 
         Text(
             text = "Explorar música",
-            color = Color.White,
+            color = colorResource(id = R.color.Texto),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
         )
@@ -106,7 +105,7 @@ fun HomeScreen(
             is UiState.Error -> {
                 Text(
                     text = "Error: ${state.message}",
-                    color = Color.White
+                    color = colorResource(id = R.color.Texto)
                 )
             }
 
@@ -114,7 +113,7 @@ fun HomeScreen(
                 if (state.data.isEmpty()) {
                     Text(
                         text = "No se encontraron canciones",
-                        color = Color.White
+                        color = colorResource(id = R.color.Texto)
                     )
                 } else {
                     LazyColumn {
