@@ -11,7 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import org.utl.ldsm403_recetario.componets.BottomBar
+import org.utl.ldsm403_recetario.components.BottomBar
 import org.utl.ldsm403_recetario.screens.ArtistsScreen
 import org.utl.ldsm403_recetario.screens.FavoritesScreen
 import org.utl.ldsm403_recetario.screens.SongsScreen

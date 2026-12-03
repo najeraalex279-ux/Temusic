@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.utl.ldsm403_recetario.componets.HomeScreen
+import org.utl.ldsm403_recetario.components.HomeScreen
 import org.utl.ldsm403_recetario.viewmodel.MusicViewModel
 
 @Composable

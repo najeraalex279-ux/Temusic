@@ -117,7 +117,6 @@ fun HomeScreen(
                             SongCard(
                                 song = song,
                                 onFavoriteClick = {
-                                    // Aqui conectaremos los favoritos
                                 }
                             )
                         }

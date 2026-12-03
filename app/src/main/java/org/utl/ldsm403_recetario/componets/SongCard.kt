@@ -1,6 +1,5 @@
 package org.utl.ldsm403_recetario.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -10,8 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.colorResource
 import org.utl.ldsm403_recetario.R
+import org.utl.ldsm403_recetario.componets.RemoteImage
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,7 +29,6 @@ fun SongCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 5.dp),
-        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
             containerColor = colorResource(id = R.color.Tarjetas)
         )
@@ -39,21 +39,13 @@ fun SongCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            Box(
+            RemoteImage(
+                imageUrl = song.artworkUrl100,
+                contentDescription = song.trackName ?: "Carátula",
                 modifier = Modifier
                     .size(55.dp)
-                    .background(
-                        colorResource(id = R.color.Morado),
-                        RoundedCornerShape(8.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "♫",
-                    color = colorResource(id = R.color.Texto),
-                    fontSize = 28.sp
-                )
-            }
+                    .clip(RoundedCornerShape(8.dp))
+            )
 
             Spacer(modifier = Modifier.width(12.dp))
 
