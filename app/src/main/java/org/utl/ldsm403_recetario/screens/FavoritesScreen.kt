@@ -11,9 +11,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.utl.ldsm403_recetario.R
 import org.utl.ldsm403_recetario.components.SongCard
 import org.utl.ldsm403_recetario.data.model.Song
 import org.utl.ldsm403_recetario.viewmodel.MusicViewModel
@@ -27,7 +29,7 @@ fun FavoritesScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0D1526))
+            .background(colorResource(id = R.color.Fondo_P))
             .padding(16.dp)
     ) {
         Text(

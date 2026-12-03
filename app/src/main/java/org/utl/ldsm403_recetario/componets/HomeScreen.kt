@@ -63,7 +63,7 @@ fun HomeScreen(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
-                Text("Buscar canciones o artista")
+                Text("Buscar canciones o artistas")
             },
             singleLine = true
         )
