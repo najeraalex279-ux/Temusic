@@ -94,7 +94,7 @@ fun LoginScreen(
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = {
-                        Text("Correo electrónico")
+                        Text("Correo electrónico: ")
                     },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
@@ -121,7 +121,7 @@ fun LoginScreen(
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = {
-                        Text("Contraseña")
+                        Text("Contraseña: ")
                     },
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
