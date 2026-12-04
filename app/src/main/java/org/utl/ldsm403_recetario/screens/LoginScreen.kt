@@ -25,11 +25,9 @@ fun LoginScreen(
     onLoginSuccess: () -> Unit
 ) {
 
-    //Variables para guardar los datos
     var correo by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
-    //Variable para mostrar el mensaje de error
     var errorLogin by remember { mutableStateOf(false) }
 
     Column(
@@ -43,7 +41,6 @@ fun LoginScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        //LOGO DE LA APLICACIÓN
         Image(
             painter = painterResource(R.drawable.logo_recetario),
             contentDescription = "Logo de Recetario",
@@ -52,9 +49,8 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        //NOMBRE DE LA APLICACIÓN
         Text(
-            text = "RECETARIO",
+            text = "Temusic",
             color = colorResource(R.color.Azul_Turquesa),
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold
@@ -68,7 +64,6 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(30.dp))
 
-        //CONTENEDOR DEL FORMULARIO
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
@@ -91,7 +86,6 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                //CAMPO DE CORREO
                 OutlinedTextField(
                     value = correo,
                     onValueChange = {
@@ -119,7 +113,6 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                //CAMPO DE CONTRASEÑA
                 OutlinedTextField(
                     value = password,
                     onValueChange = {
@@ -146,7 +139,6 @@ fun LoginScreen(
                     )
                 )
 
-                //MENSAJE DE ERROR
                 if (errorLogin) {
                     Spacer(modifier = Modifier.height(12.dp))
 
@@ -159,7 +151,6 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                //BOTÓN INGRESAR
                 Button(
                     onClick = {
 

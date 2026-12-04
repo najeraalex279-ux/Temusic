@@ -10,20 +10,16 @@ import org.utl.ldsm403_recetario.screens.LoginScreen
 @Composable
 fun AppNavigation() {
 
-    //Variable para controlar el inicio de sesión
     var sesionIniciada by remember {
         mutableStateOf(false)
     }
 
-    //Comprbar qué pantalla se debe mostrar
     if (sesionIniciada) {
 
-        // Si inició sesión, mostrar HomeView
         HomeView()
 
     } else {
 
-        //Si no ha iniciado sesión, mostrar LoginScreen
         LoginScreen(
             onLoginSuccess = {
                 sesionIniciada = true
