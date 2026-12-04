@@ -57,7 +57,7 @@ fun LoginScreen(
         )
 
         Text(
-            text = "Tu música en un solo lugar",
+            text = "Tú música, tu estilo, tus reglas",
             color = colorResource(R.color.Texto_Secundario),
             fontSize = 14.sp
         )
