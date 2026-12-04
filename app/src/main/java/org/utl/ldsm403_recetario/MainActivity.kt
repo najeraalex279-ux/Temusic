@@ -5,8 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import org.utl.ldsm403_recetario.navigation.AppNavigation
-import org.utl.ldsm403_recetario.navigation.HomeView
 import org.utl.ldsm403_recetario.ui.theme.LDSM403_RecetarioTheme
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,3 +19,4 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
