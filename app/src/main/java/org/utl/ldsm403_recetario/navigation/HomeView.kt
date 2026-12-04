@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import org.utl.ldsm403_recetario.components.BottomBar
+import org.utl.ldsm403_recetario.screens.AlbumScreen
 import org.utl.ldsm403_recetario.screens.FavoritesScreen
 import org.utl.ldsm403_recetario.screens.SongsScreen
 
@@ -41,7 +42,8 @@ fun HomeView() {
 
             when (selectedItem) {
                 0 -> SongsScreen()
-                1 -> FavoritesScreen()
+                1 -> AlbumScreen()
+                2 -> FavoritesScreen()
             }
         }
     }

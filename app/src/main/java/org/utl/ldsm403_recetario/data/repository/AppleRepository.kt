@@ -9,4 +9,5 @@ class AppleRepository(
     suspend fun getbuscar()= api.getbuscar().results
     suspend fun getfavoritos() = api.getfavoritos().results
     suspend fun getmusica ()= api.getmusica().results
+    suspend fun buscarAlbumes(termino: String)= api.buscarAlbumes(termino).results
 }

@@ -5,18 +5,19 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import org.utl.ldsm403_recetario.data.model.FavoriteSong
+import org.utl.ldsm403_recetario.data.model.PlaylistSong // 1. Importa esto
 
 @Database(
-    entities = [FavoriteSong::class],
-    version = 1,
+    entities = [FavoriteSong::class, PlaylistSong::class],
+    version = 2,
     exportSchema = false
 )
 abstract class FavoritesDatabase : RoomDatabase() {
 
     abstract fun favoriteSongDao(): FavoriteSongDao
+    abstract fun playlistDao(): PlaylistDao
 
     companion object {
-
         @Volatile
         private var INSTANCE: FavoritesDatabase? = null
 
@@ -26,7 +27,9 @@ abstract class FavoritesDatabase : RoomDatabase() {
                     context.applicationContext,
                     FavoritesDatabase::class.java,
                     "favorites_database"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
 
                 INSTANCE = instance
                 instance

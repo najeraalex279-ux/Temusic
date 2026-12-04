@@ -22,4 +22,9 @@ class MusicRepository {
             )
         }
     }
+
+    suspend fun buscarAlbumes(termino: String): List<Song> {
+        val respuesta = RetrofitInstance.api.buscarAlbumes(termino)
+        return respuesta.results
+    }
 }
