@@ -56,7 +56,7 @@ fun AlbumScreen(
                 )
             }
 
-            // Registrar
+            // BÚSQUEDA DE ÁLBUMES
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -67,7 +67,93 @@ fun AlbumScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Registrar Nueva Playlist",
+                            text = "Buscar Álbum",
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        OutlinedTextField(
+                            value = busqueda,
+                            onValueChange = { busqueda = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            placeholder = { Text("Buscar álbumes o artistas") },
+                            singleLine = true
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(
+                            onClick = { musicViewModel.buscarAlbumes(busqueda) },
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colorResource(id = R.color.Botones)
+                            )
+                        ) {
+                            Text(
+                                text = "Buscar",
+                                color = Color.Black,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Resultados
+            when (state) {
+                is UiState.Loading -> {
+                    item {
+                        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator()
+                        }
+                    }
+                }
+                is UiState.Error -> {
+                    item {
+                        Text(
+                            text = (state as UiState.Error).message,
+                            color = colorResource(id = R.color.Texto)
+                        )
+                    }
+                }
+                is UiState.Success -> {
+                    val albums = (state as UiState.Success).data
+                    if (albums.isEmpty()) {
+                        item {
+                            Text(
+                                text = "",
+                                color = colorResource(id = R.color.Texto_Secundario)
+                            )
+                        }
+                    } else {
+                        items(albums) { song ->
+                            SongCard(
+                                song = song.copy(trackName = song.collectionName),
+                                isFavorite = false,
+                                onSongClick = {
+                                    song.collectionName?.let {
+                                        albumSeleccionado = it
+                                    }
+                                },
+                                onFavoriteClick = { }
+                            )
+                        }
+                    }
+                }
+            }
+
+            // REGISTRO DE PLAYLISTS
+            item {
+                Spacer(modifier = Modifier.height(10.dp))
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = colorResource(id = R.color.Tarjetas)
+                    )
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "Registrar Playlist",
                             color = Color.White,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold
@@ -112,7 +198,7 @@ fun AlbumScreen(
                 }
             }
 
-            // Listado
+            // Listado de Playlists
             if (playlists.isNotEmpty()) {
                 item {
                     Text(
@@ -142,69 +228,6 @@ fun AlbumScreen(
                                 text = playlist.description.ifBlank { "Sin descripción" },
                                 color = colorResource(id = R.color.Texto_Secundario),
                                 fontSize = 14.sp
-                            )
-                        }
-                    }
-                }
-            }
-
-            //Buscar Álbum
-            item {
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = "Buscar Álbum",
-                    color = Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                OutlinedTextField(
-                    value = busqueda,
-                    onValueChange = { busqueda = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Buscar álbumes o artistas") },
-                    singleLine = true
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Button(
-                    onClick = { musicViewModel.buscarAlbumes(busqueda) },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Buscar")
-                }
-            }
-
-            // Resultados
-            when (state) {
-                is UiState.Loading -> {
-                    item {
-                        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator()
-                        }
-                    }
-                }
-                is UiState.Error -> {
-                    item {
-                        Text(
-                            text = (state as UiState.Error).message,
-                            color = colorResource(id = R.color.Texto)
-                        )
-                    }
-                }
-                is UiState.Success -> {
-                    val albums = (state as UiState.Success).data
-                    if (albums.isEmpty())
-                     {
-                        items(albums) { song ->
-                            SongCard(
-                                song = song.copy(trackName = song.collectionName),
-                                isFavorite = false,
-                                onSongClick = {
-                                    song.collectionName?.let {
-                                        albumSeleccionado = it
-                                    }
-                                },
-                                onFavoriteClick = { }
                             )
                         }
                     }
