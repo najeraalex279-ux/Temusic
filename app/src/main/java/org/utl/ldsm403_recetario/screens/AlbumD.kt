@@ -27,7 +27,7 @@ fun AlbumDetailScreen(
     val favoritos by musicViewModel.favoritos.collectAsState()
     var selectedSong by remember { mutableStateOf<Song?>(null) }
 
-    // Cargar las canciones al abrir la pantalla
+    // Cargar las canines al abrir la pantalla
     LaunchedEffect(nombreAlbum) {
         musicViewModel.cargarCancionesDeAlbum(nombreAlbum)
     }
