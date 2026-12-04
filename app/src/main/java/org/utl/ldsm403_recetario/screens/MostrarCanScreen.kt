@@ -1,17 +1,19 @@
 package org.utl.ldsm403_recetario.screens
 
 import android.media.MediaPlayer
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -27,33 +29,14 @@ fun SongDetailScreen(
     song: Song,
     onBack: () -> Unit
 ) {
-    var isPlaying by remember { mutableStateOf(false) }
-    val mediaPlayer = remember { MediaPlayer() }
-
-    // Detener y liberar el reproductor al salir de la pantalla
-    DisposableEffect(Unit) {
-        onDispose {
-            try {
-                if (mediaPlayer.isPlaying) {
-                    mediaPlayer.stop()
-                }
-                mediaPlayer.release()
-            } catch (_: Exception) {}
-        }
-    }
+    val context = LocalContext.current
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Detalle de la canción", color = Color.White) },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        try {
-                            if (mediaPlayer.isPlaying) mediaPlayer.stop()
-                            mediaPlayer.release()
-                        } catch (_: Exception) {}
-                        onBack()
-                    }) {
+                    IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Regresar",
@@ -118,25 +101,8 @@ fun SongDetailScreen(
             Button(
                 onClick = {
                     if (song.previewUrl != null) {
-                        if (isPlaying) {
-                            mediaPlayer.pause()
-                            isPlaying = false
-                        } else {
-                            try {
-                                mediaPlayer.reset()
-                                mediaPlayer.setDataSource(song.previewUrl)
-                                mediaPlayer.prepareAsync()
-                                mediaPlayer.setOnPreparedListener { mp ->
-                                    mp.start()
-                                    isPlaying = true
-                                }
-                                mediaPlayer.setOnCompletionListener {
-                                    isPlaying = false
-                                }
-                            } catch (e: Exception) {
-                                e.printStackTrace()
-                            }
-                        }
+                        val player = MediaPlayer.create(context, Uri.parse(song.previewUrl))
+                        player?.start()
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
@@ -145,7 +111,7 @@ fun SongDetailScreen(
                 )
             ) {
                 Text(
-                    text = if (isPlaying) "⏸ Pausar Vista Previa" else "▶ Reproducir Vista Previa",
+                    text = "▶ Reproducir",
                     color = Color.Black,
                     fontWeight = FontWeight.Bold
                 )
