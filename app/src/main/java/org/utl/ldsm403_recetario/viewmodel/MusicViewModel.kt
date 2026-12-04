@@ -11,7 +11,6 @@ import kotlinx.coroutines.launch
 import org.utl.ldsm403_recetario.data.FavoritesDatabase
 import org.utl.ldsm403_recetario.data.model.FavoriteSong
 import org.utl.ldsm403_recetario.data.model.Song
-import org.utl.ldsm403_recetario.data.remote.RetrofitInstance
 import org.utl.ldsm403_recetario.data.repository.MusicRepository
 import org.utl.ldsm403_recetario.data.repository.UiState
 
@@ -84,7 +83,6 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
     }
     // Lista de álbumes
     val albumes = MutableStateFlow<UiState<List<Song>>>(UiState.Success(emptyList()))
-    val albume: StateFlow<UiState<List<Song>>> = albumes
 
     fun buscarAlbumes(termino: String) {
         if (termino.isBlank()) {
@@ -126,5 +124,21 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
                 _cancionesAlbumState.value = UiState.Error("Error al cargar canciones: ${e.message}")
             }
         }
+    }
+
+    // Registro de Playlists (estilo PuntoVenta)
+    data class Playlist(
+        val id: Long = System.currentTimeMillis(),
+        val name: String,
+        val description: String
+    )
+
+    private val _playlists = MutableStateFlow<List<Playlist>>(emptyList())
+    val playlists: StateFlow<List<Playlist>> = _playlists
+
+    fun registrarPlaylist(name: String, description: String) {
+        if (name.isBlank()) return
+        val nueva = Playlist(name = name.trim(), description = description.trim())
+        _playlists.value = _playlists.value + nueva
     }
 }
