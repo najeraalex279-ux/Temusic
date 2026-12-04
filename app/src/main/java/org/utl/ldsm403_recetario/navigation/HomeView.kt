@@ -53,5 +53,5 @@ fun HomeView() {
 @Preview
 @Composable
 fun HomeViewPreview(){
-    HomeView()
+    AppNavigation()
 }
