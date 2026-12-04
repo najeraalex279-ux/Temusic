@@ -1,12 +1,13 @@
 package org.utl.ldsm403_recetario.screens
 
+import android.media.MediaPlayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,12 +27,33 @@ fun SongDetailScreen(
     song: Song,
     onBack: () -> Unit
 ) {
+    var isPlaying by remember { mutableStateOf(false) }
+    val mediaPlayer = remember { MediaPlayer() }
+
+    // Detener y liberar el reproductor al salir de la pantalla
+    DisposableEffect(Unit) {
+        onDispose {
+            try {
+                if (mediaPlayer.isPlaying) {
+                    mediaPlayer.stop()
+                }
+                mediaPlayer.release()
+            } catch (_: Exception) {}
+        }
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Detalle de la canción", color = Color.White) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = {
+                        try {
+                            if (mediaPlayer.isPlaying) mediaPlayer.stop()
+                            mediaPlayer.release()
+                        } catch (_: Exception) {}
+                        onBack()
+                    }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Regresar",
@@ -94,16 +116,38 @@ fun SongDetailScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             Button(
-                onClick = {},
+                onClick = {
+                    if (song.previewUrl != null) {
+                        if (isPlaying) {
+                            mediaPlayer.pause()
+                            isPlaying = false
+                        } else {
+                            try {
+                                mediaPlayer.reset()
+                                mediaPlayer.setDataSource(song.previewUrl)
+                                mediaPlayer.prepareAsync()
+                                mediaPlayer.setOnPreparedListener { mp ->
+                                    mp.start()
+                                    isPlaying = true
+                                }
+                                mediaPlayer.setOnCompletionListener {
+                                    isPlaying = false
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                        }
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colorResource(id = R.color.Botones)
                 )
             ) {
                 Text(
-                    text = "▶ Reproducir",
+                    text = if (isPlaying) "⏸ Pausar Vista Previa" else "▶ Reproducir Vista Previa",
                     color = Color.Black,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
